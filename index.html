@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频展示</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #0d0d12;
+    color: #f5f5f7;
+    min-height: 100vh;
+  }
+  header { text-align: center; padding: 28px 16px 12px; }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  p { margin: 0; color: #aaa; font-size: 13px; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px 16px 50px; }
+  .card {
+    background: #17171f;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  video {
+    width: 100%;
+    display: block;
+    background: #000;
+  }
+  .card span {
+    display: block;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #ddd;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>视频展示</h1>
+  <p>点击播放</p>
+</header>
+<main>
+  <div class="card">
+    <video src="./copy_FB7603CF-5184-4096-8834-E74B5DBCE5BB.mov" controls playsinline preload="none"></video>
+    <span>视频</span>
+  </div>
+</main>
+</body>
+</html>
