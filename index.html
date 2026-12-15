@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片展示</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #0d0d12;
+    color: #f5f5f7;
+  }
+  header { text-align: center; padding: 28px 16px 12px; }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  p { margin: 0; color: #aaa; font-size: 13px; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px 16px 50px; }
+  .gallery { display: grid; gap: 16px; }
+  .card {
+    background: #17171f;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .card img {
+    width: 100%;
+    display: block;
+    cursor: zoom-in;
+  }
+  .card span {
+    display: block;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #ddd;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>图片展示</h1>
+  <p>点击图片可放大</p>
+</header>
+<main>
+  <div class="gallery">
+    <div class="card">
+      <img src="./10000_1796401229.jpeg" alt="图片1">
+      <span>图片 1</span>
+    </div>
+    <div class="card">
+      <img src="./9845_1796395281.jpeg" alt="图片2">
+      <span>图片 2</span>
+    </div>
+    <div class="card">
+      <img src="./IMG_3453.png" alt="图片3">
+      <span>图片 3</span>
+    </div>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg" src="" alt="放大预览">
+</div>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.card img').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', () => {
+    lb.classList.remove('open');
+    lbImg.src = '';
+  });
+</script>
+</body>
+</html>
